@@ -1,0 +1,48 @@
+<!--<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">-->
+<!--<html xmlns="http://www.w3.org/1999/xhtml">-->
+{% extends 'saleindex.html'%}
+{% block body %}
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="submitbill">
+  <table width="305" border="0" class="table table-striped">
+    <tr>
+      <td width="131"><div align="center">Product</div></td>
+      <td width="78"><div align="center">Quantity</div></td>
+      <td width="82"><div align="center">Unit Price</div></td>
+      <td width="82"><div align="center">Total Price</div></td>
+    </tr>
+      </tr>
+    {%for i in val%}
+     <tr>
+      <td> {{i['Name']}}</td>
+      <td> {{i['Qty']}}</td>
+      <td> {{i['Price']}}</td>
+      <td> {{i['tp']}}</td>
+    </tr>
+    {%endfor%}
+    <tr>
+      <td height="49" colspan="3"> Total Price:</td><td> {{tp}}</td>
+
+    <tr>
+      <td height="53" colspan="3"><label>
+        
+        <div align="center">
+          <a href="generatebill2#about" class="btn btn-secondary">Add New</a>
+
+          <input type="submit" name="Submit2" value="Finish" class="btn btn-dark"/>
+          </div>
+      </label></td>
+    </tr>
+
+
+
+  </table>
+</form>
+</body>
+<!--</html>-->
+{% endblock %}

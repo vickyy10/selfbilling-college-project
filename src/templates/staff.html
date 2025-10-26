@@ -1,0 +1,46 @@
+<!--<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">-->
+<!--<html xmlns="http://www.w3.org/1999/xhtml">-->
+{% extends 'adminindex.html'%}
+{% block body %}
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="Addstaff#about">
+  <table width="696" border="0" class="table table-striped">
+    <tr>
+      <td width="100"><div align="center">Name </div></td>
+      <td width="67"><div align="center">Place</div></td>
+      <td width="69"><div align="center">Post</div></td>
+      <td width="74"><div align="center">Pin</div></td>
+      <td width="136"><div align="center">Phone</div></td>
+      <td width="87"><div align="center">Email</div></td>
+      <td width="117"><div align="center"></div></td>
+    </tr>
+    {%for i in val%}
+    <tr>
+      <td > {{i['F_name']}} {{i['L_name']}}</td>
+      <td>&nbsp;{{i['Place']}}</td>
+      <td>&nbsp;{{i['Post']}}</td>
+      <td>&nbsp;{{i['Pin']}}</td>
+      <td>&nbsp;{{i['Phone']}}</td>
+      <td>&nbsp;{{i['Email']}}</td>
+      <td><div align="center"><a href="editstaff?tid={{i['L_id']}}#about" class="btn btn-dark"> Edit</a><br />
+        <a href="deletestaff?tid={{i['L_id']}}" class="btn btn-secondary">Delete </a>
+       </div></td>
+    </tr>
+    {%endfor%}
+    <tr>
+      <td colspan="7"><label>
+          <div align="center">
+            <input type="submit" name="Submit" value="ADD" class="btn btn-dark"/>
+          </div>
+        </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+<!--</html>-->
+{% endblock %}

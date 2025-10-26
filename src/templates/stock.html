@@ -1,0 +1,31 @@
+<!--<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">-->
+<!--<html xmlns="http://www.w3.org/1999/xhtml">-->
+{% extends 'adminindex.html'%}
+{% block body %}
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="Addstock#about">
+  <table width="391" border="0" class="table table-striped">
+    <tr>
+      <td width="97"><div align="center">Productname</div></td>
+      <td width="180"><div align="center">Image</div></td>
+      <td width="92"><div align="center">Stock</div></td>
+    </tr>
+    {%for i in val%}
+    <tr>
+      <td>{{i['Name']}}&nbsp;</td>
+      <td>&nbsp;<img src="/static/product/{{i['Image']}}" height="100" width="100"></td>
+      <td>{{i['quantity']}}&nbsp;</td>
+    </tr>
+    {% endfor %}
+
+
+  </table>
+</form>
+</body>
+<!--</html>-->
+{% endblock %}

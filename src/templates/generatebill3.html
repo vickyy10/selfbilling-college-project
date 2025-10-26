@@ -1,0 +1,62 @@
+<!--<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">-->
+<!--<html xmlns="http://www.w3.org/1999/xhtml">-->
+{% extends 'saleindex.html'%}
+{% block body %}
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="addbill">
+  <table width="200" border="0" class="table table-striped">
+
+    <tr>
+      <td><div align="center">Image</div></td>
+      <td><label>
+        <div align="center">
+        <img src="../static/product/{{val['Image']}}" width="50dp" height="50dp">
+          </div>
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center">Name</div></td>
+      <td><label>
+        <div align="center">
+          {{val['Name']}}
+          </div>
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center">Price</div></td>
+      <td><label>
+      <div align="center">
+        {{val['Price']}}
+      </div>
+      </label></td>
+    </tr>
+    <tr>
+      <td><div align="center">Product Quantity</div></td>
+      <td><label>
+      <div align="center">
+        {{val['Quantity']}}
+      </div>
+      </label></td>
+    </tr><tr>
+      <td><div align="center">Quantity</div></td>
+      <td><label>
+      <div align="center">
+        <input type="text" name="textfield3"  value="" required/>
+      </div>
+      </label></td>
+    </tr>
+    <tr>
+      <td colspan="2"><div align="center">
+        <input type="submit" name="Submit" value="add" class="btn btn-dark" />
+      </div></td>
+    </tr>
+  </table>
+</form>
+</body>
+<!--</html>-->
+{% endblock %}

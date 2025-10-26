@@ -1,0 +1,54 @@
+<!--<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">-->
+<!--<html xmlns="http://www.w3.org/1999/xhtml">-->
+<!--<head>-->
+<!--<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />-->
+<!--<title>Untitled Document</title>-->
+<!--</head>-->
+{% extends 'adminindex.html'%}
+{% block body %}
+
+
+<body>
+<form id="form1" name="form1" method="post" action="addproduct#about">
+
+  <table width="696" border="0" class="table table-striped">
+    <tr>
+      <td width="69"><div align="center">P_id</div></td>
+      <td width="100"><div align="center">Product Name </div></td>
+      <td width="67"><div align="center">Image</div></td>
+
+      <td width="74"><div align="center">Type</div></td>
+      <td width="74"><div align="center">Quantity</div></td>
+      <td width="136"><div align="center">Details</div></td>
+      <td width="87"><div align="center">Price</div></td>
+      <td width="87"><div align="center"></div></td>
+
+    </tr>
+
+    {% for i in val %}
+
+    <tr>
+      <td>{{i['P_id']}}</td>
+       <td>{{i['Name']}}</td>
+      <td><img src="/static/product/{{i['Image']}}" height="100" width="100"></td>
+      <td>{{i['Type']}}&nbsp;</td>
+      <td>{{i['Quantity']}}&nbsp;</td>
+      <td>{{i['Description']}}&nbsp;</td>
+      <td>{{i['Price']}}&nbsp;</td>
+      <td><div align="center"> <a href="edit?pid={{i['P_id']}}#about" class="btn btn-dark">Edit</a><br />
+        <a href="deleteproduct?pid={{i['P_id']}}" class="btn btn-secondary">Delete </a></div></td>
+
+    </tr>
+    {% endfor %}
+
+    <tr>
+      <td colspan="8"><label>
+        <div align="center">
+          <input type="submit" name="Submit" value="ADD" class="btn btn-dark" />
+          </div>
+      </label></td>
+    </tr>
+  </table>
+</form>
+</body>
+{% endblock %}
